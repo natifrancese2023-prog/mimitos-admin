@@ -20,6 +20,7 @@ import VentaDirecta from "./pages/VentaDirecta";
 import ProductoDetalle from "./pages/ProductoDetalle";
 import DetalleProveedor from "./pages/DetalleProveedor";
 import Facturas from "./pages/Facturas";
+import Reportes from "./pages/Reportes";
  
  
 function RutaProtegida({ children }) {
@@ -71,6 +72,7 @@ export default function App() {
           <Route path="gastos" element={<Gastos />} />
           <Route path="venta-directa" element={<VentaDirecta />} />
           <Route path="facturas" element={<Facturas />} />
+          <Route path="reportes" element={<Reportes />} />
           
         </Route>
       </Routes>

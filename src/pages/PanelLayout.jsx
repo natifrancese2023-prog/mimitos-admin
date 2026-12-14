@@ -6,9 +6,14 @@ import "./PanelLayout.css";
 function tokenEsValido(token) {
   try {
     const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    const payload = JSON.parse(decodeURIComponent(atob(base64).split("").map(c =>
-      "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
-    ).join("")));
+    const payload = JSON.parse(
+      decodeURIComponent(
+        atob(base64)
+          .split("")
+          .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+          .join(""),
+      ),
+    );
     const ahora = Date.now() / 1000;
     if (payload.exp && payload.exp < ahora) return false;
     if (payload.rol !== "dueno") return false;
@@ -24,9 +29,14 @@ function getNombreUsuario() {
     const token = localStorage.getItem("token");
     if (!token) return "Dueño";
     const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    const payload = JSON.parse(decodeURIComponent(atob(base64).split("").map(c =>
-      "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
-    ).join("")));
+    const payload = JSON.parse(
+      decodeURIComponent(
+        atob(base64)
+          .split("")
+          .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+          .join(""),
+      ),
+    );
     return payload.nombre || payload.email || "Dueño";
   } catch {
     return "Dueño";
@@ -35,7 +45,9 @@ function getNombreUsuario() {
 
 export default function PanelLayout() {
   const navigate = useNavigate();
-  const [sidebarAbierto, setSidebarAbierto] = useState(() => window.innerWidth > 768);
+  const [sidebarAbierto, setSidebarAbierto] = useState(
+    () => window.innerWidth > 768,
+  );
   const nombre = getNombreUsuario();
 
   // Verifica el token al montar el componente
@@ -60,8 +72,9 @@ export default function PanelLayout() {
   if (!verificado) return null;
 
   return (
-    <div className={`panel-layout ${sidebarAbierto ? "sidebar-open" : "sidebar-closed"}`}>
-
+    <div
+      className={`panel-layout ${sidebarAbierto ? "sidebar-open" : "sidebar-closed"}`}
+    >
       {/* SIDEBAR */}
       <aside className="sidebar">
         <div className="sidebar-header">
@@ -78,7 +91,7 @@ export default function PanelLayout() {
         {/* El nav ahora tiene su propio contenedor de scroll interno */}
         <nav className="sidebar-nav">
           <span className="nav-label">Menú</span>
-          
+
           <NavLink to="/panel" end className="nav-item">
             <span className="nav-icon">📊</span>
             <span className="nav-text">Dashboard</span>
@@ -114,11 +127,13 @@ export default function PanelLayout() {
             <span className="nav-text">Gastos</span>
           </NavLink>
           <NavLink to="/panel/venta-directa" className="nav-item">
-            <span className="nav-icon">🛒</span> {/* Le cambié el ícono a un carrito para que no se repita con Gastos 😉 */}
+            <span className="nav-icon">🛒</span>{" "}
+            {/* Le cambié el ícono a un carrito para que no se repita con Gastos 😉 */}
             <span className="nav-text">Venta Directa</span>
           </NavLink>
           <NavLink to="/panel/compras-sugeridas" className="nav-item">
-            <span className="nav-icon">🛒</span> {/* Le cambié el ícono a un carrito para que no se repita con Gastos 😉 */}
+            <span className="nav-icon">🛒</span>{" "}
+            {/* Le cambié el ícono a un carrito para que no se repita con Gastos 😉 */}
             <span className="nav-text">Compras Sugeridas</span>
           </NavLink>
 
@@ -133,9 +148,13 @@ export default function PanelLayout() {
             <span className="nav-icon">🗄️</span>
             <span className="nav-text">Caja</span>
           </NavLink>
-           <NavLink to="/panel/facturas" className="nav-item">
+          <NavLink to="/panel/facturas" className="nav-item">
             <span className="nav-icon">📄</span>
             <span className="nav-text">Facturas</span>
+          </NavLink>
+          <NavLink to="/panel/reportes" className="nav-item">
+            <span className="nav-icon">📊</span>
+            <span className="nav-text">Reportes</span>
           </NavLink>
         </nav>
 
@@ -172,7 +191,6 @@ export default function PanelLayout() {
           <Outlet />
         </main>
       </div>
-
     </div>
   );
 }
