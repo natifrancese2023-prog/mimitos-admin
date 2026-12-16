@@ -92,7 +92,9 @@ const [cargandoDetalleNota, setCargandoDetalleNota] = useState(false);
     total: facturas.length,
     emitidas: facturas.filter((f) => f.estado === 'emitida').length,
     anuladas: facturas.filter((f) => f.estado === 'anulada').length,
-    importe: facturas.reduce((s, f) => s + Number(f.total || 0), 0),
+    importe: facturas
+      .filter((f) => f.estado === 'emitida')
+      .reduce((s, f) => s + Number(f.total || 0), 0),
   }), [facturas]);
 
   async function verFactura(factura) {

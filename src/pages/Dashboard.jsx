@@ -210,12 +210,15 @@ export default function Dashboard() {
                   <span className="tarjeta-sub">
                     Ticket: ${datos.totales.ticketPromedio}
                   </span>
+                  <span className="tarjeta-sub" style={{ fontSize: "0.68rem" }}>
+                    Egresos = gastos + compras registradas
+                  </span>
                 </div>
               </div>
 
               <div
                 className={`tarjeta ${
-                  datos.totales.gananciaNeta >= 0
+                  datos.totales.balance >= 0
                     ? "tarjeta-ingreso"
                     : "tarjeta-perdida"
                 }`}
@@ -224,7 +227,7 @@ export default function Dashboard() {
                 <div className="tarjeta-info">
                   <span className="tarjeta-label">Balance</span>
                   <span className="tarjeta-valor">
-                    ${datos.totales.gananciaNeta.toLocaleString()}
+                    ${datos.totales.balance.toLocaleString()}
                   </span>
                 </div>
               </div>

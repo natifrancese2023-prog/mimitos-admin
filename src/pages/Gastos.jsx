@@ -81,6 +81,7 @@ export default function Gastos() {
     if (!g.descripcion.trim()) err.descripcion = "La descripción es obligatoria";
     if (!g.monto || Number(g.monto) <= 0) err.monto = "El monto debe ser mayor a 0";
     if (!g.fecha) err.fecha = "La fecha es obligatoria";
+    if (!g.forma_pago?.trim()) err.forma_pago = "La forma de pago es obligatoria";
     return err;
   }
 
@@ -114,7 +115,7 @@ export default function Gastos() {
         descripcion: actual.descripcion.trim(),
         categoria:   actual.categoria || null,
         monto:       Number(actual.monto),
-        forma_pago:  actual.forma_pago || null,
+        forma_pago:  actual.forma_pago.trim(),
         fecha:       actual.fecha,
       };
       if (modoEdicion) {
@@ -284,11 +285,17 @@ export default function Gastos() {
                 </div>
 
                 <div className="field-group">
-                  <label>Forma de pago</label>
-                  <select value={actual.forma_pago} onChange={e => setActual({ ...actual, forma_pago: e.target.value })}>
-                    <option value="">Sin especificar</option>
+                  <label>Forma de pago *</label>
+                  <select
+                    required
+                    value={actual.forma_pago}
+                    onChange={e => setActual({ ...actual, forma_pago: e.target.value })}
+                    className={erroresForm.forma_pago ? "input-error" : ""}
+                  >
+                    <option value="" disabled>Seleccioná una forma de pago</option>
                     {FORMAS_PAGO.map(f => <option key={f} value={f}>{FORMA_PAGO_ICONO[f]} {f}</option>)}
                   </select>
+                  {erroresForm.forma_pago && <span className="campo-error">{erroresForm.forma_pago}</span>}
                 </div>
               </div>
             </div>
